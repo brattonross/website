@@ -49,8 +49,13 @@
 
 	ul {
 		list-style: disc;
-		list-style-position: inside;
-		margin-top: 1em;
+		margin: 1.5em 0;
+		padding-inline-start: 1em;
+
+		li {
+			padding-inline-start: 1em;
+			margin: 1em 0;
+		}
 	}
 
 	code {
@@ -59,5 +64,27 @@
 		padding: 0.125rem 0.25rem;
 		border-radius: 3px;
 		border: 1px solid var(--gray-a4);
+	}
+
+	pre {
+		background: var(--gray-a3);
+		font-size: var(--text-sm);
+		margin: 1.5em 0;
+		padding: 1rem;
+		border-radius: 3px;
+		border: 1px solid var(--gray-a4);
+
+		code {
+			border: none;
+			background: none;
+		}
+	}
+
+	blockquote {
+		border-left: 4px solid var(--gray-a6);
+		padding-left: calc(var(--spacing) * 4);
+		font-style: italic;
+		margin-top: 2rem;
+		margin-bottom: 2rem;
 	}
 }
