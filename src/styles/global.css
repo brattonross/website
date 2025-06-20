@@ -34,6 +34,8 @@
 }
 
 .prose {
+	font-size: 0.875rem;
+
 	h2 {
 		margin-top: 3em;
 
@@ -54,6 +56,16 @@
 
 		li {
 			padding-inline-start: 1em;
+			margin: 1em 0;
+		}
+	}
+
+	ol {
+		list-style: decimal;
+		list-style-position: inside;
+		margin: 1.5em 0;
+
+		li {
 			margin: 1em 0;
 		}
 	}
