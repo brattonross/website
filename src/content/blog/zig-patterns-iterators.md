@@ -6,7 +6,7 @@ pubDate: 2025-05-26
 
 Imagine that you are writing a piece of code that parses the header of some kind of message, and the header can contain any number of key-value pairs. How would your API look for returning these pairs to the caller?
 
-When I was writing an HTTP request parser in Zig, my first instinct was to reach for a hash map. Although this works, I believe that there is an alternative approach that fits the generic case a more neatly. The problems that I have with using a hash map are:
+When I was writing an HTTP request parser in Zig, my first instinct was to reach for a hash map. Although this works, I believe that there is an alternative approach that fits the generic case more neatly. The problems that I have with using a hash map are:
 
 - A hash map requires memory allocations. Whether we use a managed or unmanaged appracoach, we'll still ask the caller to pass us an allocator at some point, as the hash map requires dynamic growth
 - Apart from us writing a doc comment to explain, the caller can't know what the lifetimes of the keys and values in our hash map are
