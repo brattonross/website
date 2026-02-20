@@ -19,9 +19,9 @@ In use the component is going to end up looking something like:
 
 ```jsx
 <li>
-    <svg>...</svg>
-    <span>...</span>
-    <svg>...</svg>
+  <svg>...</svg>
+  <span>...</span>
+  <svg>...</svg>
 </li>
 ```
 
@@ -31,9 +31,9 @@ We can make use of data attributes to create a sort of list of styles for well-k
 
 ```jsx
 <li class="*:data-[slot=icon]:size-5 *:data-[slot=content]:flex-1">
-    <svg data-slot="icon">...</svg>
-    <span data-slot="content">...</span>
-    <svg data-slot="icon">...</svg>
+  <svg data-slot="icon">...</svg>
+  <span data-slot="content">...</span>
+  <svg data-slot="icon">...</svg>
 </li>
 ```
 
@@ -45,11 +45,11 @@ You might abstract the various parts so that data attributes are baked in and ca
 
 ```jsx
 function Icon({ name, ...props }) {
-    return (
-        <svg {...props} data-slot="icon">
-            <use href={`/svg/spritesheet.svg#${name}`}></use>
-        </svg>
-    );
+  return (
+    <svg {...props} data-slot="icon">
+      <use href={`/svg/spritesheet.svg#${name}`}></use>
+    </svg>
+  );
 }
 ```
 
@@ -57,9 +57,9 @@ Now our previous example becomes something like:
 
 ```jsx
 <MenuItem>
-    <Icon name="user" />
-    <Text>Account</Text>
-    <Icon name="chevron-right" />
+  <Icon name="user" />
+  <Text>Account</Text>
+  <Icon name="chevron-right" />
 </MenuItem>
 ```
 

@@ -6,101 +6,101 @@
 @import "@radix-ui/colors/gray-dark-alpha.css";
 
 @theme {
-	--color-gray-1: var(--gray-1);
-	--color-gray-2: var(--gray-2);
-	--color-gray-3: var(--gray-3);
-	--color-gray-4: var(--gray-4);
-	--color-gray-5: var(--gray-5);
-	--color-gray-6: var(--gray-6);
-	--color-gray-7: var(--gray-7);
-	--color-gray-8: var(--gray-8);
-	--color-gray-9: var(--gray-9);
-	--color-gray-10: var(--gray-10);
-	--color-gray-11: var(--gray-11);
-	--color-gray-12: var(--gray-12);
+  --color-gray-1: var(--gray-1);
+  --color-gray-2: var(--gray-2);
+  --color-gray-3: var(--gray-3);
+  --color-gray-4: var(--gray-4);
+  --color-gray-5: var(--gray-5);
+  --color-gray-6: var(--gray-6);
+  --color-gray-7: var(--gray-7);
+  --color-gray-8: var(--gray-8);
+  --color-gray-9: var(--gray-9);
+  --color-gray-10: var(--gray-10);
+  --color-gray-11: var(--gray-11);
+  --color-gray-12: var(--gray-12);
 
-	--color-gray-a1: var(--gray-a1);
-	--color-gray-a2: var(--gray-a2);
-	--color-gray-a3: var(--gray-a3);
-	--color-gray-a4: var(--gray-a4);
-	--color-gray-a5: var(--gray-a5);
-	--color-gray-a6: var(--gray-a6);
-	--color-gray-a7: var(--gray-a7);
-	--color-gray-a8: var(--gray-a8);
-	--color-gray-a9: var(--gray-a9);
-	--color-gray-a10: var(--gray-a10);
-	--color-gray-a11: var(--gray-a11);
-	--color-gray-a12: var(--gray-a12);
+  --color-gray-a1: var(--gray-a1);
+  --color-gray-a2: var(--gray-a2);
+  --color-gray-a3: var(--gray-a3);
+  --color-gray-a4: var(--gray-a4);
+  --color-gray-a5: var(--gray-a5);
+  --color-gray-a6: var(--gray-a6);
+  --color-gray-a7: var(--gray-a7);
+  --color-gray-a8: var(--gray-a8);
+  --color-gray-a9: var(--gray-a9);
+  --color-gray-a10: var(--gray-a10);
+  --color-gray-a11: var(--gray-a11);
+  --color-gray-a12: var(--gray-a12);
 }
 
 .prose {
-	font-size: 0.875rem;
+  font-size: 0.875rem;
 
-	h2 {
-		margin-top: 3em;
+  h2 {
+    margin-top: 3em;
 
-		&::before {
-			content: "##";
-			margin-right: 1ch;
-		}
-	}
+    &::before {
+      content: "##";
+      margin-right: 1ch;
+    }
+  }
 
-	p {
-		margin-top: 1em;
-	}
+  p {
+    margin-top: 1em;
+  }
 
-	ul {
-		list-style: disc;
-		margin: 1.5em 0;
-		padding-inline-start: 1em;
+  ul {
+    list-style: disc;
+    margin: 1.5em 0;
+    padding-inline-start: 1em;
 
-		li {
-			padding-inline-start: 1em;
-			margin: 1em 0;
-		}
-	}
+    li {
+      padding-inline-start: 1em;
+      margin: 1em 0;
+    }
+  }
 
-	ol {
-		list-style: decimal;
-		list-style-position: inside;
-		margin: 1.5em 0;
+  ol {
+    list-style: decimal;
+    list-style-position: inside;
+    margin: 1.5em 0;
 
-		li {
-			margin: 1em 0;
-		}
-	}
+    li {
+      margin: 1em 0;
+    }
+  }
 
-	code {
-		background: var(--gray-a3);
-		font-size: var(--text-sm);
-		padding: 0.125rem 0.25rem;
-		border-radius: 3px;
-		border: 1px solid var(--gray-a4);
-	}
+  code {
+    background: var(--gray-a3);
+    font-size: var(--text-sm);
+    padding: 0.125rem 0.25rem;
+    border-radius: 3px;
+    border: 1px solid var(--gray-a4);
+  }
 
-	pre {
-		background: var(--gray-a3);
-		font-size: var(--text-sm);
-		margin: 1.5em 0;
-		padding: 1rem;
-		border-radius: 3px;
-		border: 1px solid var(--gray-a4);
+  pre {
+    background: var(--gray-a3);
+    font-size: var(--text-sm);
+    margin: 1.5em 0;
+    padding: 1rem;
+    border-radius: 3px;
+    border: 1px solid var(--gray-a4);
 
-		code {
-			border: none;
-			background: none;
-		}
-	}
+    code {
+      border: none;
+      background: none;
+    }
+  }
 
-	blockquote {
-		border-left: 4px solid var(--gray-a6);
-		padding-left: calc(var(--spacing) * 4);
-		font-style: italic;
-		margin-top: 2rem;
-		margin-bottom: 2rem;
-	}
+  blockquote {
+    border-left: 4px solid var(--gray-a6);
+    padding-left: calc(var(--spacing) * 4);
+    font-style: italic;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
 
-	a {
-		text-decoration: underline;
-	}
+  a {
+    text-decoration: underline;
+  }
 }
