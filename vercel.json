@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "bun run build",
-  "devCommand": "bun run dev",
+  "buildCommand": "vp run build",
+  "devCommand": "vp run dev",
   "framework": "astro",
-  "installCommand": "bun install"
+  "installCommand": "vp install"
 }

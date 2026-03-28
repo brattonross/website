@@ -7,21 +7,28 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "oxlint",
-    "fmt": "oxfmt"
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "prepare": "vp config"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.13",
-    "@astrojs/rss": "^4.0.15",
-    "@astrojs/sitemap": "^3.7.0",
+    "@astrojs/mdx": "^5.0.3",
+    "@astrojs/rss": "^4.0.18",
+    "@astrojs/sitemap": "^3.7.2",
     "@radix-ui/colors": "^3.0.0",
-    "@tailwindcss/vite": "4.2.0",
-    "astro": "^5.17.3",
-    "tailwindcss": "4.2.0"
+    "@tailwindcss/vite": "4.2.2",
+    "astro": "^6.1.1",
+    "tailwindcss": "4.2.2"
   },
   "devDependencies": {
-    "oxfmt": "^0.34.0",
-    "oxlint": "^1.49.0",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.2",
+    "vite-plus": "latest"
+  },
+  "packageManager": "pnpm@10.33.0",
+  "pnpm": {
+    "overrides": {
+      "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+      "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+    }
   }
 }
