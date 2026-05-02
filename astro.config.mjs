@@ -6,7 +6,7 @@ import tailwind from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://example.com",
+  site: "https://brattonross.xyz",
   integrations: [mdx(), sitemap()],
   vite: {
     plugins: [tailwind()],
