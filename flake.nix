@@ -15,6 +15,11 @@
             nodejs
             pnpm
           ];
+
+          shellHook = ''
+            export PNPM_HOME="$PWD/.pnpm-store"
+            export PATH="$PNPM_HOME/bin:$PATH"
+          '';
         };
       }
     );
