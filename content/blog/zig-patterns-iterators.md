@@ -1,6 +1,6 @@
 ---
-title: "Zig Patterns: Iterators"
-description: Learning about the iterator pattern in Zig.
+title: Zig Patterns: Iterators
+description: Learning about the iterator pattern in Zig
 pubDate: 2025-05-26
 ---
 

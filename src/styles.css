@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@import "@radix-ui/colors/slate-alpha.css";
+@import "@radix-ui/colors/slate-dark-alpha.css";
+@import "@radix-ui/colors/slate.css";
+@import "@radix-ui/colors/slate-dark.css";
+
+@theme inline {
+  --color-slate-a1: var(--slate-a1);
+  --color-slate-a2: var(--slate-a2);
+  --color-slate-a3: var(--slate-a3);
+  --color-slate-a4: var(--slate-a4);
+  --color-slate-a5: var(--slate-a5);
+  --color-slate-a6: var(--slate-a6);
+  --color-slate-a7: var(--slate-a7);
+  --color-slate-a8: var(--slate-a8);
+  --color-slate-a9: var(--slate-a9);
+  --color-slate-a10: var(--slate-a10);
+  --color-slate-a11: var(--slate-a11);
+  --color-slate-a12: var(--slate-a12);
+
+  --color-slate-1: var(--slate-1);
+  --color-slate-2: var(--slate-2);
+  --color-slate-3: var(--slate-3);
+  --color-slate-4: var(--slate-4);
+  --color-slate-5: var(--slate-5);
+  --color-slate-6: var(--slate-6);
+  --color-slate-7: var(--slate-7);
+  --color-slate-8: var(--slate-8);
+  --color-slate-9: var(--slate-9);
+  --color-slate-10: var(--slate-10);
+  --color-slate-11: var(--slate-11);
+  --color-slate-12: var(--slate-12);
+}
+
+@layer utilities {
+  .prose {
+    * + p {
+      margin-top: calc(var(--spacing) * 6);
+    }
+
+    ul {
+      list-style: disc;
+      margin-top: calc(var(--spacing) * 6);
+      padding-left: calc(var(--spacing) * 4);
+    }
+
+    li {
+      padding-left: calc(var(--spacing) * 3);
+      margin-top: calc(var(--spacing) * 4);
+    }
+
+    pre {
+      background-color: var(--slate-3);
+      padding: calc(var(--spacing) * 5);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      margin-top: calc(var(--spacing) * 6);
+    }
+
+    a {
+      text-decoration: underline;
+    }
+
+    blockquote {
+      background-color: var(--slate-3);
+      border-radius: var(--radius-sm);
+      padding: calc(var(--spacing) * 4);
+      font-style: italic;
+    }
+
+    code:not(pre > code) {
+      display: relative;
+      background-color: var(--slate-3);
+      margin-right: calc(var(--spacing) * 1.5);
+      padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 0.5);
+      font-size: var(--text-sm);
+
+      &:before {
+        content: "`";
+      }
+      &:after {
+        content: "`";
+      }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin-top: calc(var(--spacing) * 10);
+      font-weight: 600;
+    }
+  }
+}

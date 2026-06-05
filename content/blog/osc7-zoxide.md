@@ -1,5 +1,5 @@
 ---
-title: "OSC 7 and zoxide: A great pairing"
+title: OSC 7 and zoxide: A great pairing
 description: Using OSC 7 with zoxide in neovim
 pubDate: 2026-05-02
 ---

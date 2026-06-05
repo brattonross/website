@@ -1,5 +1,5 @@
 ---
-title: "Htmx in ecommerce"
+title: Htmx in ecommerce
 description: Utilizing htmx for e-commerce sites
 pubDate: 2025-06-20
 ---

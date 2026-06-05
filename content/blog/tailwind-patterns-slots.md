@@ -1,6 +1,6 @@
 ---
-title: "Tailwind Patterns: Slots"
-description: Learning about the slot pattern in Tailwind CSS.
+title: Tailwind Patterns: Slots
+description: Learning about the slot pattern in Tailwind CSS
 pubDate: 2025-11-08
 ---
 

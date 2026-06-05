@@ -1,0 +1,27 @@
+{{ template "title" }}Home{{ end }} {{ template "content" }}
+<main class="h-full grid items-center">
+  <div class="w-full max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="border-2 border-slate-11 p-6">
+      <h1 class="font-semibold underline">Ross Bratton</h1>
+      <p class="mt-2 text-slate-11">Software Developer based in Bristol, UK</p>
+    </div>
+    <div class="flex divide-x-2 divide-slate-6 mt-6">
+      <a class="px-4 first:pl-0 last:pr-0 hover:underline" href="/blog">Blog</a>
+      <a
+        class="px-4 first:pl-0 last:pr-0 hover:underline"
+        href="https://x.com/brattonross"
+        target="_blank"
+      >
+        X
+      </a>
+      <a
+        class="px-4 first:pl-0 last:pr-0 hover:underline"
+        href="https://github.com/brattonross"
+        target="_blank"
+      >
+        Code
+      </a>
+    </div>
+  </div>
+</main>
+{{ end }}

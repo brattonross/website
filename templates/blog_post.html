@@ -1,0 +1,9 @@
+{{ template "title" }}{{ .title }}{{ end }} {{ template "content" }}
+<main class="w-full max-w-4xl mx-auto px-4 py-10">
+  <article>
+    <h1 class="font-semibold">{{ .title }}</h1>
+    <p class="text-slate-11">{{ .publish_date }}</p>
+    <div class="mt-8 prose">{{ .content }}</div>
+  </article>
+</main>
+{{ end }}

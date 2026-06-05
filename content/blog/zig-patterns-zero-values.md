@@ -1,6 +1,6 @@
 ---
-title: "Zig Patterns: Zero Values"
-description: Make zero values useful in Zig.
+title: Zig Patterns: Zero Values
+description: Make zero values useful in Zig
 pubDate: 2025-05-27
 ---
 

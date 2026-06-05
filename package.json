@@ -1,32 +1,15 @@
 {
+  "$schema": "https://json.schemastore.org/package.json",
   "name": "website",
   "version": "0.0.1",
+  "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro",
-    "fmt": "oxfmt"
-  },
-  "dependencies": {
-    "@astrojs/mdx": "^5.0.6",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.2",
+  "scripts": {},
+  "devDependencies": {
     "@radix-ui/colors": "^3.0.0",
-    "@tailwindcss/vite": "4.3.0",
-    "astro": "^6.3.3",
+    "@tailwindcss/cli": "^4.3.0",
+    "oxfmt": "^0.51.0",
     "tailwindcss": "4.3.0"
   },
-  "devDependencies": {
-    "oxfmt": "^0.49.0",
-    "typescript": "^6.0.3"
-  },
-  "packageManager": "pnpm@11.1.2",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "sharp"
-    ]
-  }
+  "packageManager": "pnpm@11.3.0"
 }

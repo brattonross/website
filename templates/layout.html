@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" class="h-full" style="color-scheme: light dark">
+  <head>
+    <title>{{ slot "title" }} | Ross Bratton</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      (() => {
+        function updateColorscheme(e) {
+          if (e.matches) {
+            document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
+          }
+        }
+        let match = window.matchMedia("(prefers-color-scheme: dark)");
+        match.addEventListener("change", updateColorscheme);
+        updateColorscheme(match);
+      })();
+    </script>
+  </head>
+  <body class="h-full flex flex-col bg-slate-1 text-slate-12 font-mono">
+    {{ slot "content" }}
+  </body>
+</html>

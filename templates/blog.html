@@ -1,0 +1,13 @@
+{{ template "title" }}Blog{{ end }} {{ template "content" }}
+<main class="w-full max-w-4xl mx-auto px-4 py-10">
+  <ul class="divide-y-2 divide-slate-9 border-y-2 border-slate-9">
+    {{ for post in blog_posts }}
+    <li class="py-12">
+      <a class="font-semibold underline" href="/blog/{{ post.slug }}">{{ post.title }}</a>
+      <p>{{ post.publish_date }}</p>
+      <p class="text-slate-11">{{ post.description }}</p>
+    </li>
+    {{ end }}
+  </ul>
+</main>
+{{ end }}

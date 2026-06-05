@@ -1,5 +1,5 @@
 ---
-title: "Make a game from scratch"
+title: Make a game from scratch
 description: Why I feel that learning to make games is important for developers
 pubDate: 2026-02-20
 ---

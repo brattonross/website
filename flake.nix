@@ -12,14 +12,13 @@
       {
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
+            zig
+            cmark
             nodejs
             pnpm
+            just
+            caddy
           ];
-
-          shellHook = ''
-            export PNPM_HOME="$PWD/.pnpm-store"
-            export PATH="$PNPM_HOME/bin:$PATH"
-          '';
         };
       }
     );
