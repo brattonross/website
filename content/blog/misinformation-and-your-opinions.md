@@ -1,7 +1,7 @@
 ---
 title: Misinformation and your opinions
 description: It seems to be getting more rare to have your own opinion
-pubDate: 2026-05-16
+publish_date: 2026-05-16
 ---
 
 It is becoming all too common nowadays to accidentally find yourself shepherded into having certain opinions, mainly by the kind of media that you consume. Anyone and everyone is subject to it, it doesn't just affect any certain group of people, we are all as susceptible to propaganda and misinformation as each other.

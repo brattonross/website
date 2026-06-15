@@ -1,7 +1,7 @@
 ---
 title: OSC 7 and zoxide: A great pairing
 description: Using OSC 7 with zoxide in neovim
-pubDate: 2026-05-02
+publish_date: 2026-05-02
 ---
 
 Things in Neovim keep getting better and better with every release. The 0.12.0 release introduced many great new features, the best of which is probably the built-in plugin system `vim.pack`.

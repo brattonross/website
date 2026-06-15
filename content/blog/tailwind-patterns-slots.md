@@ -1,7 +1,7 @@
 ---
 title: Tailwind Patterns: Slots
 description: Learning about the slot pattern in Tailwind CSS
-pubDate: 2025-11-08
+publish_date: 2025-11-08
 ---
 
 Tailwind has been my go-to styling solution for the web since the library's early days. I first discovered it when it was about version 0.4, and have loved it ever since. Being a newbie web dev at the time it made me feel like I could move so much faster, and the out-of-the-box "design system" that it shipped with made my designs consistent and look much more professional than something I might have cooked up by hand.

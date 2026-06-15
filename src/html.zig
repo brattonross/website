@@ -8,7 +8,7 @@ const templ = @import("template.zig");
 
 /// Compiles and writes the html template files at the provided paths into a single
 /// file, located at the given output path, relative to the static output directory.
-pub fn compileHtmlTemplates(arena: Allocator, io: std.Io, paths: []const []const u8, data: anytype, out_path: []const u8) !void {
+pub fn compileTemplates(arena: Allocator, io: std.Io, paths: []const []const u8, data: anytype, out_path: []const u8) !void {
     const rendered_html = try templ.renderFromFilepaths(arena, io, paths, data);
 
     var t: Tokenizer = .init(rendered_html);

@@ -1,7 +1,7 @@
 ---
 title: Addiction and AI
 description: The detrimental effects of AI on humans
-pubDate: 2026-03-28
+publish_date: 2026-03-28
 ---
 
 As we move more and more into a universe where AI is present everywhere, it is starting to become more clear to me that AI, in its current form, is dangerous for the wellbeing of people.

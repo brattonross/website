@@ -1,7 +1,7 @@
 ---
 title: Make a game from scratch
 description: Why I feel that learning to make games is important for developers
-pubDate: 2026-02-20
+publish_date: 2026-02-20
 ---
 
 Not long ago I finished my first playthrough of The Witness, a 2016 puzzle video game by Thekla Inc. This game felt so intentionally and beautifully crafted that it really inspired me to start looking into making my own game, which I have wanted to do for some time.

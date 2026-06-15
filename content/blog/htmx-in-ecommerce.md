@@ -1,7 +1,7 @@
 ---
 title: Htmx in ecommerce
 description: Utilizing htmx for e-commerce sites
-pubDate: 2025-06-20
+publish_date: 2025-06-20
 ---
 
 One of my recent side projects is an e-commerce-like site which has the typical pattern of a basket that users can add to, and then check out to purchase all of the items in their basket.

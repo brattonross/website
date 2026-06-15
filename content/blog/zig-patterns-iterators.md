@@ -1,7 +1,7 @@
 ---
 title: Zig Patterns: Iterators
 description: Learning about the iterator pattern in Zig
-pubDate: 2025-05-26
+publish_date: 2025-05-26
 ---
 
 Imagine that you are writing a piece of code that parses the header of some kind of message, and the header can contain any number of key-value pairs. How would your API look for returning these pairs to the caller?
@@ -10,7 +10,7 @@ When I was writing an HTTP request parser in Zig, my first instinct was to reach
 
 - A hash map requires memory allocations. Whether we use a managed or unmanaged appracoach, we'll still ask the caller to pass us an allocator at some point, as the hash map requires dynamic growth
 - Apart from us writing a doc comment to explain, the caller can't know what the lifetimes of the keys and values in our hash map are
-- What if the entire header is not passed to us at once, but instead streamed to us in chunks? <span class="text-sm text-gray-11">Note: Take a look at the source code for `std.http.HeadParser` if you're interested in how the std lib solves this</span>
+- What if the entire header is not passed to us at once, but instead streamed to us in chunks? _Note: Take a look at the source code for `std.http.HeadParser` if you're interested in how the std lib solves this_
 - What if the caller is only interested in a subset of the headers in the request? We always parse all headers, whether they are needed or not
 
 ## Iterators

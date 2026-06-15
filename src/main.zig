@@ -1,3 +1,10 @@
+const std = @import("std");
+const Allocator = std.mem.Allocator;
+
+const blog = @import("blog.zig");
+const html = @import("html.zig");
+const markdown = @import("markdown.zig");
+
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
     const arena = init.arena.allocator();
@@ -6,7 +13,7 @@ pub fn main(init: std.process.Init) !void {
     const index_path = try std.fs.path.join(arena, &.{ "templates", "index.html" });
 
     const EmptyData = struct {};
-    try html.compileHtmlTemplates(arena, io, &.{layout_path, index_path}, EmptyData{}, "index.html");
+    try html.compileTemplates(arena, io, &.{layout_path, index_path}, EmptyData{}, "index.html");
     std.log.info("wrote index.html", .{});
 
     const blog_posts = try blog.getAllBlogPosts(io, arena, try std.fs.path.join(arena, &.{ "content", "blog" }));
@@ -28,43 +35,32 @@ pub fn main(init: std.process.Init) !void {
     }
 
     const blog_path = try std.fs.path.join(arena, &.{ "templates", "blog.html" });
-    try html.compileHtmlTemplates(arena, io, &.{layout_path, blog_path}, .{
+    try html.compileTemplates(arena, io, &.{layout_path, blog_path}, .{
         .blog_posts = blog_data.items,
     }, "blog.html");
     std.log.info("wrote blog.html", .{});
 
     const blog_post_path = try std.fs.path.join(arena, &.{ "templates", "blog_post.html" });
     for (blog_posts) |post| {
-        const document = c.cmark_parse_document(post.content_md.ptr, post.content_md.len, c.CMARK_OPT_DEFAULT);
-        defer c.cmark_node_free(document);
-
-        const html_content = c.cmark_render_html(document, c.CMARK_OPT_SMART | c.CMARK_OPT_NORMALIZE | c.CMARK_OPT_VALIDATE_UTF8);
-        defer c.free(html_content);
+        var allocating: std.Io.Writer.Allocating = .init(arena);
+        try markdown.renderHtml(arena, post.content_md, &allocating.writer);
 
         const filename = try std.fmt.allocPrint(arena, "blog/{s}.html", .{post.slug});
 
-        try html.compileHtmlTemplates(arena, io, &.{layout_path, blog_post_path}, .{
+        try html.compileTemplates(arena, io, &.{layout_path, blog_post_path}, .{
             .title = post.frontmatter.title,
             .publish_date = try std.fmt.allocPrint(arena, "{}-{:0>2}-{:0>2}", .{post.frontmatter.publish_date.year, post.frontmatter.publish_date.month, post.frontmatter.publish_date.day}),
             .description = post.frontmatter.description,
-            .content = std.mem.span(html_content),
+            .content = allocating.written(),
         }, filename);
         std.log.info("wrote {s}", .{filename});
     }
+
+    std.log.info("done", .{});
 }
-
-const std = @import("std");
-const Allocator = std.mem.Allocator;
-
-const blog = @import("blog.zig");
-const html = @import("html.zig");
-
-const c = @cImport({
-    @cInclude("cmark.h");
-    @cInclude("stdlib.h");
-});
 
 test {
     _ = @import("html/Tokenizer.zig");
     _ = @import("template.zig");
+    _ = @import("markdown.zig");
 }

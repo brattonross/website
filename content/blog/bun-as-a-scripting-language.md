@@ -1,7 +1,7 @@
 ---
 title: Bun as a scripting language
 description: Using Bun for scripting in any project
-pubDate: 2025-08-16
+publish_date: 2025-08-16
 ---
 
 In case it isn't clear from the name, JavaScript is a scripting language. Although it was built for scripting in web pages, nowadays we have the ability to use it for general scripting as well. One approach that I am becoming quite fond of is to use [Bun](https://bun.sh) as a script runner, writing JavaScript or TypeScript that utilizes Bun's `$` shell feature.

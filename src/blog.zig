@@ -41,7 +41,7 @@ const Date = struct {
 pub const BlogPost = struct {
     slug: []const u8,
     frontmatter: Frontmatter,
-    content_md: []const u8,
+    content_md: [:0]const u8,
 
     pub const Frontmatter = struct {
         title: []const u8,
@@ -60,7 +60,7 @@ pub const BlogPost = struct {
 
         const slug = try arena.dupe(u8, std.fs.path.stem(filename));
 
-        return .{ .slug = slug, .frontmatter = frontmatter, .content_md = content_md };
+        return .{ .slug = slug, .frontmatter = frontmatter, .content_md = try arena.dupeZ(u8, content_md) };
     }
 
     fn parseFrontmatter(arena: Allocator, input: []const u8) !Frontmatter {
@@ -75,7 +75,7 @@ pub const BlogPost = struct {
                 fm.title = try arena.dupe(u8, value);
             } else if (std.mem.eql(u8, key, "description")) {
                 fm.description = try arena.dupe(u8, value);
-            } else if (std.mem.eql(u8, key, "pubDate")) {
+            } else if (std.mem.eql(u8, key, "publish_date")) {
                 fm.publish_date = try .parse(value);
             }
         }

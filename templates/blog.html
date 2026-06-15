@@ -1,6 +1,6 @@
 {{ template "title" }}Blog{{ end }} {{ template "content" }}
 <main class="w-full max-w-4xl mx-auto px-4 py-10">
-  <ul class="divide-y-2 divide-slate-9 border-y-2 border-slate-9">
+  <ul class="divide-y-2 divide-slate-6 border-y-2 border-slate-6">
     {{ for post in blog_posts }}
     <li class="py-12">
       <a class="font-semibold underline" href="/blog/{{ post.slug }}">{{ post.title }}</a>
