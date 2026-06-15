@@ -14,8 +14,6 @@ pub fn build(b: *std.Build) !void {
         }),
     });
 
-    exe.root_module.linkSystemLibrary("cmark", .{});
-
     b.installArtifact(exe);
 
     const run_step = b.step("run", "Run the static site generator");

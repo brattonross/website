@@ -13,7 +13,6 @@
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             zig
-            cmark
             nodejs
             pnpm
             just
