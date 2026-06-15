@@ -9,7 +9,8 @@
     "@radix-ui/colors": "^3.0.0",
     "@tailwindcss/cli": "^4.3.0",
     "oxfmt": "^0.51.0",
-    "tailwindcss": "4.3.0"
+    "tailwindcss": "4.3.0",
+    "wrangler": "^4.100.0"
   },
   "packageManager": "pnpm@11.5.2"
 }
