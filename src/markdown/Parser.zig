@@ -5,11 +5,11 @@ const Allocator = std.mem.Allocator;
 const Ast = @import("Ast.zig");
 
 allocator: Allocator,
-src: [:0]const u8,
+src: []const u8,
 pos: usize = 0,
 roots: std.ArrayList(*Ast.Node),
 
-pub fn init(allocator: Allocator, src: [:0]const u8) Parser {
+pub fn init(allocator: Allocator, src: []const u8) Parser {
     return .{
         .allocator = allocator,
         .src = src,
@@ -291,7 +291,7 @@ fn parseUnorderedList(p: *Parser) !*Ast.Node {
     var first_child: ?*Ast.Node = null;
     var cur: ?*Ast.Node = null;
 
-    while (p.src[p.pos] == '-') {
+    while (p.pos < p.src.len and p.src[p.pos] == '-') {
         p.pos += 2;
 
         const start = p.pos;
@@ -320,7 +320,7 @@ fn parseOrderedList(p: *Parser) !*Ast.Node {
     var head: ?*Ast.Node = null;
     var tail: ?*Ast.Node = null;
 
-    while (true) switch (p.src[p.pos]) {
+    while (p.pos < p.src.len) switch (p.src[p.pos]) {
         '1'...'9' => switch (p.src[p.pos + 1]) {
             '.' => {
                 p.pos += 3;
@@ -355,7 +355,7 @@ fn parseBlockQuote(p: *Parser) !*Ast.Node {
     var head: ?*Ast.Node = null;
     var tail: ?*Ast.Node = null;
 
-    while (p.src[p.pos] == '>') {
+    while (p.pos < p.src.len and p.src[p.pos] == '>') {
         p.pos += 2;
 
         const start = p.pos;
@@ -692,7 +692,7 @@ test "link in paragraph" {
     });
 }
 
-fn testAst(src: [:0]const u8, expected: []const Ast.Node) !void {
+fn testAst(src: []const u8, expected: []const Ast.Node) !void {
     var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
     defer arena.deinit();
 

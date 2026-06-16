@@ -1,5 +1,7 @@
 const std = @import("std");
 const Allocator = std.mem.Allocator;
+const Parser = @import("markdown/Parser.zig");
+const Ast = @import("markdown/Ast.zig");
 
 pub fn getAllBlogPosts(io: std.Io, arena: Allocator, path: []const u8) ![]BlogPost {
     const cwd = std.Io.Dir.cwd();
@@ -23,64 +25,32 @@ pub fn getAllBlogPosts(io: std.Io, arena: Allocator, path: []const u8) ![]BlogPo
     return blog_posts.toOwnedSlice(arena);
 }
 
-const Date = struct {
-    year: i32,
-    month: u8,
-    day: u8,
-
-    pub fn parse(input: []const u8) !Date {
-        var iter = std.mem.splitScalar(u8, input, '-');
-        return .{
-            .year = try std.fmt.parseInt(i32, iter.next() orelse return error.InvalidDate, 10),
-            .month = try std.fmt.parseInt(u8, iter.next() orelse return error.InvalidDate, 10),
-            .day = try std.fmt.parseInt(u8, iter.next() orelse return error.InvalidDate, 10),
-        };
-    }
-};
-
 pub const BlogPost = struct {
     slug: []const u8,
-    frontmatter: Frontmatter,
-    content_md: [:0]const u8,
-
-    pub const Frontmatter = struct {
-        title: []const u8,
-        description: []const u8,
-        publish_date: Date,
-    };
+    frontmatter: Ast.Node.Frontmatter,
+    content_md: []const u8,
 
     pub fn parse(arena: Allocator, input: []const u8, filename: []const u8) !BlogPost {
-        const frontmatter_start_index = (std.mem.indexOf(u8, input, "---") orelse return error.InvalidBlogPost) + 3;
-        const frontmatter_end_index = frontmatter_start_index + (std.mem.indexOf(u8, input[frontmatter_start_index..], "---") orelse return error.InvalidBlogPost);
+        const normalized_input = std.mem.trim(u8, input, " \t\r\n");
+        if (!std.mem.startsWith(u8, normalized_input, "---")) return error.InvalidBlogPost;
 
-        const frontmatter = try parseFrontmatter(arena, input[frontmatter_start_index..frontmatter_end_index]);
+        const frontmatter_end = (std.mem.indexOf(u8, input[3..], "---") orelse return error.InvalidBlogPost) + 6;
 
-        const content_start_index = frontmatter_end_index + 3;
-        const content_md = std.mem.trim(u8, input[content_start_index..], " \t\r\n");
+        var p: Parser = .init(arena, input[0..frontmatter_end]);
+        const ast = try p.parse();
+
+        if (ast.nodes.len < 1 and ast.nodes[0].data != .frontmatter) return error.InvalidBlogPost;
+        const frontmatter = ast.nodes[0].data.frontmatter;
+
+        const content_md = std.mem.trim(u8, input[frontmatter_end..], " \t\r\n");
 
         const slug = try arena.dupe(u8, std.fs.path.stem(filename));
 
-        return .{ .slug = slug, .frontmatter = frontmatter, .content_md = try arena.dupeZ(u8, content_md) };
-    }
-
-    fn parseFrontmatter(arena: Allocator, input: []const u8) !Frontmatter {
-        var fm: Frontmatter = undefined;
-
-        var lines = std.mem.splitScalar(u8, input, '\n');
-        while (lines.next()) |line| {
-            const colon_idx = std.mem.indexOfScalar(u8, line, ':') orelse continue;
-            const key = std.mem.trim(u8, line[0..colon_idx], " \t\r");
-            const value = std.mem.trim(u8, line[colon_idx + 1 ..], " \t\r");
-            if (std.mem.eql(u8, key, "title")) {
-                fm.title = try arena.dupe(u8, value);
-            } else if (std.mem.eql(u8, key, "description")) {
-                fm.description = try arena.dupe(u8, value);
-            } else if (std.mem.eql(u8, key, "publish_date")) {
-                fm.publish_date = try .parse(value);
-            }
-        }
-
-        return fm;
+        return .{
+            .slug = slug,
+            .frontmatter = frontmatter,
+            .content_md = content_md,
+        };
     }
 
     fn lessThan(_: void, a: BlogPost, b: BlogPost) bool {
