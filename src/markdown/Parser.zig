@@ -356,17 +356,20 @@ fn parseBlockQuote(p: *Parser) !*Ast.Node {
     var tail: ?*Ast.Node = null;
 
     while (p.pos < p.src.len and p.src[p.pos] == '>') {
-        p.pos += 2;
+        p.eat('>');
+        p.eat(' ');
 
         const start = p.pos;
         p.skipUntil('\n');
 
         const text = std.mem.trim(u8, p.src[start..p.pos], " \t");
 
-        const node = try p.parseInline(text);
-
-        if (tail) |t| t.next = node else head = node;
-        tail = node;
+        if (text.len > 0) {
+            const para = try p.allocator.create(Ast.Node);
+            para.* = .{ .data = .{ .paragraph = .{ .first_child = try p.parseInline(text) orelse return error.ParseError } } };
+            if (tail) |t| t.next = para else head = para;
+            tail = para;
+        }
 
         p.eat('\n');
     }
@@ -650,17 +653,53 @@ test "block quote" {
     defer std.testing.allocator.destroy(text1);
     text1.* = .{ .data = .{ .text = .{ .content = "hello" } } };
 
+    const p1 = try std.testing.allocator.create(Ast.Node);
+    defer std.testing.allocator.destroy(p1);
+    p1.* = .{ .data = .{ .paragraph = .{ .first_child = text1 } } };
+
     const text2 = try std.testing.allocator.create(Ast.Node);
     defer std.testing.allocator.destroy(text2);
     text2.* = .{ .data = .{ .text = .{ .content = "world" } } };
 
-    text1.next = text2;
+    const p2 = try std.testing.allocator.create(Ast.Node);
+    defer std.testing.allocator.destroy(p2);
+    p2.* = .{ .data = .{ .paragraph = .{ .first_child = text2 } } };
+
+    p1.next = p2;
 
     try testAst(
         \\> hello
         \\> world
     , &.{
-        .{ .data = .{ .block_quote = .{ .first_child = text1 } } },
+        .{ .data = .{ .block_quote = .{ .first_child = p1 } } },
+    });
+}
+
+test "block quote with blank line" {
+    const text1 = try std.testing.allocator.create(Ast.Node);
+    defer std.testing.allocator.destroy(text1);
+    text1.* = .{ .data = .{ .text = .{ .content = "hello" } } };
+
+    const p1 = try std.testing.allocator.create(Ast.Node);
+    defer std.testing.allocator.destroy(p1);
+    p1.* = .{ .data = .{ .paragraph = .{ .first_child = text1 } } };
+
+    const text2 = try std.testing.allocator.create(Ast.Node);
+    defer std.testing.allocator.destroy(text2);
+    text2.* = .{ .data = .{ .text = .{ .content = "world" } } };
+
+    const p2 = try std.testing.allocator.create(Ast.Node);
+    defer std.testing.allocator.destroy(p2);
+    p2.* = .{ .data = .{ .paragraph = .{ .first_child = text2 } } };
+
+    p1.next = p2;
+
+    try testAst(
+        \\> hello
+        \\>
+        \\> world
+    , &.{
+        .{ .data = .{ .block_quote = .{ .first_child = p1 } } },
     });
 }
 

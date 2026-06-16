@@ -19,6 +19,7 @@ fn renderNode(node: *Ast.Node, writer: *std.Io.Writer) anyerror!void {
         .unordered_list => |ul| try renderUnorderedList(ul, writer),
         .ordered_list => |ol| try renderOrderedList(ol, writer),
         .list_item => |li| try renderListItem(li, writer),
+        .block_quote => |bq| try renderBlockQuote(bq, writer),
         .text => |t| try renderText(t, writer),
         else => {},
     };
@@ -82,6 +83,12 @@ fn renderListItem(li: Ast.Node.ListItem, writer: *std.Io.Writer) !void {
     try writer.writeAll("<li>");
     if (li.first_child) |child| try renderNode(child, writer);
     try writer.writeAll("</li>");
+}
+
+fn renderBlockQuote(bq: Ast.Node.BlockQuote, writer: *std.Io.Writer) !void {
+    try writer.writeAll("<blockquote>");
+    if (bq.first_child) |child| try renderNode(child, writer);
+    try writer.writeAll("</blockquote>");
 }
 
 fn renderText(text: Ast.Node.Text, writer: *std.Io.Writer) !void {
@@ -318,11 +325,45 @@ test "ordered list" {
     ol.* = .{ .data = .{ .ordered_list = .{ .first_child = li1 } } };
 
     try nodes.append(allocator, ol);
-    
+
     try testRenderHtml(
         allocator,
         .{ .nodes = nodes.items },
         "<ol><li>first item</li><li>second item</li></ol>",
+    );
+}
+
+test "block quote" {
+    var arena_allocator: std.heap.ArenaAllocator = .init(std.testing.allocator);
+    defer arena_allocator.deinit();
+
+    const allocator = arena_allocator.allocator();
+
+    var nodes: std.ArrayList(*Ast.Node) = .empty;
+
+    const text1 = try allocator.create(Ast.Node);
+    text1.* = .{ .data = .{ .text = .{ .content = "hello" } } };
+
+    const p1 = try allocator.create(Ast.Node);
+    p1.* = .{ .data = .{ .paragraph = .{ .first_child = text1 } } };
+
+    const text2 = try allocator.create(Ast.Node);
+    text2.* = .{ .data = .{ .text = .{ .content = "world" } } };
+
+    const p2 = try allocator.create(Ast.Node);
+    p2.* = .{ .data = .{ .paragraph = .{ .first_child = text2 } } };
+
+    p1.next = p2;
+
+    const bq = try allocator.create(Ast.Node);
+    bq.* = .{ .data = .{ .block_quote = .{ .first_child = p1 } } };
+
+    try nodes.append(allocator, bq);
+
+    try testRenderHtml(
+        allocator,
+        .{ .nodes = nodes.items },
+        "<blockquote><p>hello</p><p>world</p></blockquote>",
     );
 }
 
