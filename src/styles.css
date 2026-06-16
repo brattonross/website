@@ -70,7 +70,6 @@
     }
 
     code:not(pre > code) {
-      display: relative;
       background-color: var(--slate-3);
       margin-right: calc(var(--spacing) * 1.5);
       padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 0.5);
