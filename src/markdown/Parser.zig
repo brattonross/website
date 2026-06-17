@@ -7,14 +7,25 @@ const Ast = @import("Ast.zig");
 allocator: Allocator,
 src: []const u8,
 pos: usize = 0,
+nodes: []Ast.Node,
+node_count: usize = 0,
 roots: std.ArrayList(*Ast.Node),
 
-pub fn init(allocator: Allocator, src: []const u8) Parser {
+pub fn init(allocator: Allocator, src: []const u8) !Parser {
+    const capacity = src.len / 8 + 16;
     return .{
         .allocator = allocator,
         .src = src,
-        .roots = .empty,
+        .nodes = try allocator.alloc(Ast.Node, capacity),
+        .roots = try std.ArrayList(*Ast.Node).initCapacity(allocator, capacity / 4 + 4),
     };
+}
+
+fn allocNode(p: *Parser) !*Ast.Node {
+    if (p.node_count >= p.nodes.len) return error.OutOfMemory;
+    const node = &p.nodes[p.node_count];
+    p.node_count += 1;
+    return node;
 }
 
 pub fn parse(p: *Parser) !Ast {
@@ -51,10 +62,10 @@ fn parseHeading(p: *Parser) !*Ast.Node {
     const text_start = p.pos;
     p.skipUntil('\n');
 
-    const heading_node = try p.allocator.create(Ast.Node);
+    const heading_node = try p.allocNode();
     heading_node.* = .{ .data = .{ .heading = .{ .level = level } } };
 
-    const text_node = try p.allocator.create(Ast.Node);
+    const text_node = try p.allocNode();
     text_node.* = .{ .data = .{ .text = .{ .content = p.src[text_start..p.pos] } } };
     heading_node.data.heading.first_child = text_node;
 
@@ -70,7 +81,7 @@ fn parseFrontmatter(p: *Parser) !*Ast.Node {
     p.skipWhitespace();
     try p.expect('\n');
 
-    const node = try p.allocator.create(Ast.Node);
+    const node = try p.allocNode();
     node.* = .{ .data = .{ .frontmatter = undefined } };
 
     while (p.pos < p.src.len) {
@@ -130,7 +141,7 @@ fn parseParagraph(p: *Parser) !*Ast.Node {
         p.pos += 1;
     }
 
-    const paragraph_node = try p.allocator.create(Ast.Node);
+    const paragraph_node = try p.allocNode();
     paragraph_node.* = .{ .data = .{ .paragraph = .{ .first_child = try p.parseInline(p.src[text_start..p.pos]) } } };
 
     p.eat('\n');
@@ -151,7 +162,7 @@ fn parseInline(p: *Parser, text: []const u8) !?*Ast.Node {
             while (pos < text.len and text[pos] != '`') pos += 1;
             if (pos == text.len) return error.ParseError;
 
-            const node = try p.allocator.create(Ast.Node);
+            const node = try p.allocNode();
             node.* = .{ .data = .{ .inline_code = .{ .content = text[code_start..pos] } } };
             pos += 1; // eat '`'
 
@@ -166,7 +177,7 @@ fn parseInline(p: *Parser, text: []const u8) !?*Ast.Node {
 
             const first_child = try p.parseInline(text[start..pos]);
 
-            const node = try p.allocator.create(Ast.Node);
+            const node = try p.allocNode();
             node.* = .{ .data = .{ .italic = .{ .first_child = first_child } } };
             pos += 1; // eat '_'
 
@@ -188,7 +199,7 @@ fn parseInline(p: *Parser, text: []const u8) !?*Ast.Node {
 
                 const first_child = try p.parseInline(text[start..pos]) orelse return error.ParseError;
 
-                const node = try p.allocator.create(Ast.Node);
+                const node = try p.allocNode();
                 node.* = .{ .data = .{ .strong = .{ .first_child = first_child } } };
 
                 pos += 2; // eat "**"
@@ -204,7 +215,7 @@ fn parseInline(p: *Parser, text: []const u8) !?*Ast.Node {
 
                 const first_child = try p.parseInline(text[start..pos]) orelse return error.ParseError;
 
-                const node = try p.allocator.create(Ast.Node);
+                const node = try p.allocNode();
                 node.* = .{ .data = .{ .italic = .{ .first_child = first_child } } };
 
                 pos += 1; // eat '*'
@@ -232,7 +243,7 @@ fn parseInline(p: *Parser, text: []const u8) !?*Ast.Node {
             const url = text[start..pos];
             pos += 1; // eat ')'
 
-            const node = try p.allocator.create(Ast.Node);
+            const node = try p.allocNode();
             node.* = .{ .data = .{ .link = .{ .url = url, .first_child = first_child } } };
 
             if (tail) |t| t.next = node else head = node;
@@ -245,7 +256,7 @@ fn parseInline(p: *Parser, text: []const u8) !?*Ast.Node {
                 else => pos += 1,
             };
 
-            const node = try p.allocator.create(Ast.Node);
+            const node = try p.allocNode();
             node.* = .{ .data = .{ .text = .{ .content = text[text_start..pos] } } };
 
             if (tail) |t| t.next = node else head = node;
@@ -282,7 +293,7 @@ fn parseBlockCode(p: *Parser) !*Ast.Node {
 
     p.eat('\n');
 
-    const node = try p.allocator.create(Ast.Node);
+    const node = try p.allocNode();
     node.* = .{ .data = .{ .block_code = .{ .content = content, .lang = lang } } };
     return node;
 }
@@ -299,7 +310,7 @@ fn parseUnorderedList(p: *Parser) !*Ast.Node {
 
         const child = try p.parseInline(p.src[start..p.pos]) orelse return error.ParseError;
 
-        const node = try p.allocator.create(Ast.Node);
+        const node = try p.allocNode();
         node.* = .{ .data = .{ .list_item = .{ .first_child = child } } };
 
         if (cur) |c| c.next = node else first_child = node;
@@ -310,7 +321,7 @@ fn parseUnorderedList(p: *Parser) !*Ast.Node {
 
     if (first_child == null) return error.ParseError;
 
-    const node = try p.allocator.create(Ast.Node);
+    const node = try p.allocNode();
     node.* = .{ .data = .{ .unordered_list = .{ .first_child = first_child.? } } };
 
     return node;
@@ -330,7 +341,7 @@ fn parseOrderedList(p: *Parser) !*Ast.Node {
 
                 const child = try p.parseInline(p.src[start..p.pos]) orelse return error.ParseError;
 
-                const node = try p.allocator.create(Ast.Node);
+                const node = try p.allocNode();
                 node.* = .{ .data = .{ .list_item = .{ .first_child = child } } };
 
                 if (tail) |t| t.next = node else head = node;
@@ -345,7 +356,7 @@ fn parseOrderedList(p: *Parser) !*Ast.Node {
 
     if (head == null) return error.ParseError;
 
-    const node = try p.allocator.create(Ast.Node);
+    const node = try p.allocNode();
     node.* = .{ .data = .{ .ordered_list = .{ .first_child = head.? } } };
 
     return node;
@@ -365,7 +376,7 @@ fn parseBlockQuote(p: *Parser) !*Ast.Node {
         const text = std.mem.trim(u8, p.src[start..p.pos], " \t");
 
         if (text.len > 0) {
-            const para = try p.allocator.create(Ast.Node);
+            const para = try p.allocNode();
             para.* = .{ .data = .{ .paragraph = .{ .first_child = try p.parseInline(text) orelse return error.ParseError } } };
             if (tail) |t| t.next = para else head = para;
             tail = para;
@@ -376,7 +387,7 @@ fn parseBlockQuote(p: *Parser) !*Ast.Node {
 
     if (head == null) return error.ParseError;
 
-    const quote = try p.allocator.create(Ast.Node);
+    const quote = try p.allocNode();
     quote.* = .{ .data = .{ .block_quote = .{ .first_child = head.? } } };
     return quote;
 }
@@ -735,7 +746,7 @@ fn testAst(src: []const u8, expected: []const Ast.Node) !void {
     var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
     defer arena.deinit();
 
-    var p: Parser = .init(arena.allocator(), src);
+    var p: Parser = try .init(arena.allocator(), src);
     const ast = try p.parse();
 
     try testNodes(expected, ast.nodes);

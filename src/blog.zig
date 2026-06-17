@@ -36,7 +36,7 @@ pub const BlogPost = struct {
 
         const frontmatter_end = (std.mem.indexOf(u8, input[3..], "---") orelse return error.InvalidBlogPost) + 6;
 
-        var p: Parser = .init(arena, input[0..frontmatter_end]);
+        var p: Parser = try .init(arena, input[0..frontmatter_end]);
         const ast = try p.parse();
 
         if (ast.nodes.len < 1 and ast.nodes[0].data != .frontmatter) return error.InvalidBlogPost;
