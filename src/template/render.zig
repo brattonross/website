@@ -1,4 +1,17 @@
-pub fn renderNodes(arena: Allocator, nodes: []const CompiledNode, data: anytype, writer: *std.ArrayList(u8)) !void {
+pub fn render(arena: Allocator, templates: []const []const u8, data: anytype) ![]const u8 {
+    var nodes: std.ArrayList(Node) = try .initCapacity(arena, 64);
+
+    for (templates) |template| try nodes.appendSlice(arena, try parse(arena, template));
+
+    const result = try compile(arena, nodes.items);
+
+    var writer: std.ArrayList(u8) = try .initCapacity(arena, 4096);
+    try renderNodes(arena, result.nodes, data, &writer);
+
+    return writer.toOwnedSlice(arena);
+}
+
+fn renderNodes(arena: Allocator, nodes: []const CompiledNode, data: anytype, writer: *std.ArrayList(u8)) !void {
     for (nodes) |node| switch (node) {
         .text => |t| try writer.appendSlice(arena, t.text),
         .resolved_slot => |s| try renderNodes(arena, s.template.nodes, data, writer),
@@ -174,5 +187,8 @@ test "for loop with property access inside body" {
 
 const std = @import("std");
 const Allocator = std.mem.Allocator;
+const Node = @import("ast.zig").Node;
+const parse = @import("ast.zig").parse;
+const compile = @import("compile.zig").compile;
 const Compiled = @import("compile.zig").Compiled;
 const CompiledNode = @import("compile.zig").CompiledNode;

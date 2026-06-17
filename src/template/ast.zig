@@ -34,3 +34,14 @@ pub const PropertyAccessNode = struct {
     object: []const u8,
     path: []const u8,
 };
+
+pub fn parse(gpa: Allocator, src: []const u8) ![]Node {
+    var t: Tokenizer = .init(src);
+    var p: Parser = .{ .t = &t };
+    return p.parse(gpa);
+}
+
+const std = @import("std");
+const Allocator = std.mem.Allocator;
+const Tokenizer = @import("Tokenizer.zig");
+const Parser = @import("Parser.zig");
