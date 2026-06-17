@@ -1,9 +1,21 @@
-pub const TemplateFile = struct {
+pub fn renderToFile(arena: Allocator, io: std.Io, paths: []const []const u8, data: anytype, out_file: []const u8) !void {
+    const cwd: std.Io.Dir = .cwd();
+    const out_path = try std.fs.path.join(arena, &.{ "zig-out", "static", out_file });
+    if (std.fs.path.dirname(out_path)) |dir| cwd.createDir(io, dir, .default_dir) catch |err| switch (err) {
+        std.Io.Dir.CreateDirError.PathAlreadyExists => {},
+        else => return err,
+    };
+
+    const rendered = try renderFromFilepaths(arena, io, paths, data);
+    try cwd.writeFile(io, .{ .data = rendered, .sub_path = out_path });
+}
+
+const TemplateFile = struct {
     path: []const u8,
     content: []const u8,
 };
 
-pub fn renderFromFilepaths(arena: Allocator, io: std.Io, paths: []const []const u8, data: anytype) ![]const u8 {
+fn renderFromFilepaths(arena: Allocator, io: std.Io, paths: []const []const u8, data: anytype) ![]const u8 {
     var files: std.ArrayList(TemplateFile) = try .initCapacity(arena, 4);
     defer files.deinit(arena);
 
@@ -17,7 +29,7 @@ pub fn renderFromFilepaths(arena: Allocator, io: std.Io, paths: []const []const 
     return renderFiles(arena, files.items, data);
 }
 
-pub fn renderFiles(arena: Allocator, files: []const TemplateFile, data: anytype) ![]const u8 {
+fn renderFiles(arena: Allocator, files: []const TemplateFile, data: anytype) ![]const u8 {
     var nodes: std.ArrayList(Node) = try .initCapacity(arena, 64);
 
     for (files) |f| {

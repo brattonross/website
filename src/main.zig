@@ -2,8 +2,8 @@ const std = @import("std");
 const Allocator = std.mem.Allocator;
 
 const blog = @import("blog.zig");
-const html = @import("html.zig");
 const markdown = @import("markdown.zig");
+const templ = @import("template.zig");
 
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
@@ -13,7 +13,7 @@ pub fn main(init: std.process.Init) !void {
     const index_path = try std.fs.path.join(arena, &.{ "templates", "index.html" });
 
     const EmptyData = struct {};
-    try html.compileTemplates(arena, io, &.{layout_path, index_path}, EmptyData{}, "index.html");
+    try templ.renderToFile(arena, io, &.{layout_path, index_path}, EmptyData{}, "index.html");
     std.log.info("wrote index.html", .{});
 
     const blog_posts = try blog.getAllBlogPosts(io, arena, try std.fs.path.join(arena, &.{ "content", "blog" }));
@@ -35,7 +35,7 @@ pub fn main(init: std.process.Init) !void {
     }
 
     const blog_path = try std.fs.path.join(arena, &.{ "templates", "blog.html" });
-    try html.compileTemplates(arena, io, &.{layout_path, blog_path}, .{
+    try templ.renderToFile(arena, io, &.{layout_path, blog_path}, .{
         .blog_posts = blog_data.items,
     }, "blog.html");
     std.log.info("wrote blog.html", .{});
@@ -47,7 +47,7 @@ pub fn main(init: std.process.Init) !void {
 
         const filename = try std.fmt.allocPrint(arena, "blog/{s}.html", .{post.slug});
 
-        try html.compileTemplates(arena, io, &.{layout_path, blog_post_path}, .{
+        try templ.renderToFile(arena, io, &.{layout_path, blog_post_path}, .{
             .title = post.frontmatter.title,
             .publish_date = try std.fmt.allocPrint(arena, "{}-{:0>2}-{:0>2}", .{post.frontmatter.publish_date.year, post.frontmatter.publish_date.month, post.frontmatter.publish_date.day}),
             .description = post.frontmatter.description,
@@ -60,7 +60,6 @@ pub fn main(init: std.process.Init) !void {
 }
 
 test {
-    _ = @import("html/Tokenizer.zig");
     _ = @import("template.zig");
     _ = @import("markdown.zig");
 }
