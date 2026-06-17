@@ -32,7 +32,13 @@ pub const Compiled = struct {
     errors: []CompileError,
 };
 
-pub fn compile(arena: Allocator, nodes: []const ast.Node) !Compiled {
+pub fn compile(arena: Allocator, templates: []const []const u8) !Compiled {
+    var nodes: std.ArrayList(ast.Node) = try .initCapacity(arena, 64);
+    for (templates) |t| try nodes.appendSlice(arena, try ast.parse(arena, t));
+    return compileNodes(arena, nodes.items);
+}
+
+pub fn compileNodes(arena: Allocator, nodes: []const ast.Node) !Compiled {
     var output_nodes: std.ArrayList(CompiledNode) = try .initCapacity(arena, nodes.len);
     var registry: Registry = .init(arena);
     var errors: std.ArrayList(CompileError) = try .initCapacity(arena, nodes.len / 2);
@@ -44,7 +50,7 @@ pub fn compile(arena: Allocator, nodes: []const ast.Node) !Compiled {
                 .message = try std.fmt.allocPrint(arena, "duplicate template definition: {s}", .{t.key}),
                 .name = t.key,
             }) else {
-                const child_res = try compile(arena, t.children);
+                const child_res = try compileNodes(arena, t.children);
                 res.value_ptr.* = .{ .nodes = child_res.nodes };
             }
         },
@@ -64,7 +70,7 @@ pub fn compile(arena: Allocator, nodes: []const ast.Node) !Compiled {
         },
         .text => |t| try output_nodes.append(arena, .{ .text = t }),
         .@"for" => |f| {
-            const compiled_children = try compile(arena, f.children);
+            const compiled_children = try compileNodes(arena, f.children);
             try output_nodes.append(arena, .{ .@"for" = .{
                 .item_name = f.item_name,
                 .property_name = f.property_name,
@@ -93,7 +99,7 @@ test {
         .{ .slot = .{ .key = "content" } },
     };
 
-    const actual = try compile(allocator, input);
+    const actual = try compileNodes(allocator, input);
 
     try std.testing.expectEqual(0, actual.errors.len);
     try std.testing.expectEqual(1, actual.registry.count());

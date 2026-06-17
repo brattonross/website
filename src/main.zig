@@ -16,15 +16,17 @@ pub fn main(init: std.process.Init) !void {
 
     const index_templ_path = try std.fs.path.join(allocator, &.{ "templates", "index.html" });
     const index_templ = try cwd.readFileAlloc(io, index_templ_path, allocator, .unlimited);
+    const index_compiled = try templ.compile(allocator, &.{layout_templ, index_templ});
 
     const blog_templ_path = try std.fs.path.join(allocator, &.{ "templates", "blog.html" });
     const blog_templ = try cwd.readFileAlloc(io, blog_templ_path, allocator, .unlimited);
+    const blog_compiled = try templ.compile(allocator, &.{layout_templ, blog_templ});
 
     const blog_post_templ_path = try std.fs.path.join(allocator, &.{ "templates", "blog_post.html" });
     const blog_post_templ = try cwd.readFileAlloc(io, blog_post_templ_path, allocator, .unlimited);
+    const blog_post_compiled = try templ.compile(allocator, &.{layout_templ, blog_post_templ});
     
-    const index_html = try templ.render(allocator, &.{layout_templ, index_templ}, .{});
-
+    const index_html = try templ.render(allocator, index_compiled, .{});
     try writeFile(allocator, io, cwd, "index.html", index_html);
     std.log.info("wrote index.html", .{});
 
@@ -46,7 +48,7 @@ pub fn main(init: std.process.Init) !void {
         });
     }
 
-    const blog_html = try templ.render(allocator, &.{layout_templ, blog_templ}, .{
+    const blog_html = try templ.render(allocator, blog_compiled, .{
         .blog_posts = blog_data.items,
     });
     try writeFile(allocator, io, cwd, "blog.html", blog_html);
@@ -64,7 +66,7 @@ pub fn main(init: std.process.Init) !void {
         const publish_date = try std.fmt.allocPrint(allocator, "{}-{:0>2}-{:0>2}", .{post.frontmatter.publish_date.year, post.frontmatter.publish_date.month, post.frontmatter.publish_date.day});
         defer allocator.free(publish_date);
 
-        const blog_post_html = try templ.render(allocator, &.{layout_templ, blog_post_templ}, .{
+        const blog_post_html = try templ.render(allocator, blog_post_compiled, .{
             .title = post.frontmatter.title,
             .publish_date = publish_date,
             .description = post.frontmatter.description,

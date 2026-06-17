@@ -1,3 +1,4 @@
+pub const compile = @import("template/compile.zig").compile;
 pub const render = @import("template/render.zig").render;
 
 test {
