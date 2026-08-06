@@ -29,6 +29,7 @@ fn allocNode(p: *Parser) !*Ast.Node {
 }
 
 pub fn parse(p: *Parser) !Ast {
+    std.debug.print("{s}\n", .{p.src});
     while (p.pos < p.src.len) {
         const node = switch (p.src[p.pos]) {
             '#' => try p.parseHeading(),
